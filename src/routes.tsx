@@ -9,7 +9,6 @@ const DashboardPage = page(() => import('@/features/dashboard/DashboardPage'), '
 const MuzakiPage = page(() => import('@/features/master/MuzakiPage'), 'MuzakiPage')
 const MustahikPage = page(() => import('@/features/master/MustahikPage'), 'MustahikPage')
 const UmkmPage = page(() => import('@/features/master/UmkmPage'), 'UmkmPage')
-const ArsipPage = page(() => import('@/features/master/ArsipPage'), 'ArsipPage')
 const JurnalPage = page(() => import('@/features/pembukuan/JurnalPage'), 'JurnalPage')
 const BukuBesarPage = page(() => import('@/features/pembukuan/BukuBesarPage'), 'BukuBesarPage')
 const NeracaSaldoPage = page(() => import('@/features/pembukuan/NeracaSaldoPage'), 'NeracaSaldoPage')
@@ -32,7 +31,6 @@ export const routes: { path: string; element: ReactElement }[] = [
   { path: 'muzaki', element: <MuzakiPage /> },
   { path: 'mustahik', element: <MustahikPage /> },
   { path: 'umkm', element: <UmkmPage /> },
-  { path: 'arsip', element: <ArsipPage /> },
   { path: 'jurnal', element: <JurnalPage /> },
   { path: 'buku-besar', element: <BukuBesarPage /> },
   { path: 'neraca-saldo', element: <NeracaSaldoPage /> },

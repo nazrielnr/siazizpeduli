@@ -15,6 +15,7 @@ export interface TrxInput {
   bukti?: string
   mh?: string
   ket?: string
+  dok?: string
 }
 
 export const JENIS_IN = [
@@ -118,6 +119,12 @@ export function saveTransaction(src: AppData, input: TrxInput, editId?: string):
   if (idx >= 0) d.j.splice(idx, 0, entry)
   else d.j.push(entry)
 
+  if (input.dok !== undefined) {
+    d.ar = d.ar.filter((a) => a[0] !== id)
+    const dok = input.dok.trim()
+    if (dok) d.ar.push([id, dok, input.kind === 'in' ? 'Penerimaan' : 'Penyaluran', input.tgl])
+  }
+
   if (editId) {
     cleanUmkm(d)
     if (!balancesOk(d))
@@ -152,6 +159,7 @@ export function deleteTransaction(src: AppData, id: string): Result {
     if (u) u.modal -= ol[1]
   }
   d.j.splice(d.j.indexOf(e), 1)
+  d.ar = d.ar.filter((a) => a[0] !== id)
   if (last) d.um = d.um.filter((u) => u.mh !== e.mh)
   cleanUmkm(d)
   if (!balancesOk(d))

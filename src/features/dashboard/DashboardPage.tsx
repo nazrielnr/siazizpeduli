@@ -1,4 +1,4 @@
-import { HandCoins, HeartHandshake, PiggyBank, Send, Store, Wallet } from 'lucide-react'
+import { HandCoins, HeartHandshake, Banknote, Send, Store, Wallet } from 'lucide-react'
 import { DailyChart } from './DailyChart'
 import { FundBars } from './FundBars'
 import { Shortcuts } from './Shortcuts'
@@ -32,7 +32,7 @@ export function DashboardPage() {
         <StatCard icon={Send} label="Total penyaluran" value={rupiah(totalPenyaluran(d))} />
         <StatCard icon={Wallet} label="Saldo dana zakat" value={rupiah(dZakat(d))} />
         <StatCard icon={HeartHandshake} label="Saldo dana infak/sedekah" value={rupiah(dInfak(d))} />
-        <StatCard icon={PiggyBank} label="Saldo dana amil" value={rupiah(dAmil(d))} />
+        <StatCard icon={Banknote} label="Saldo dana amil" value={rupiah(dAmil(d))} />
         <StatCard icon={Store} label="UMKM binaan mandiri" value={`${mandiri} dari ${d.um.length}`} />
       </div>
 

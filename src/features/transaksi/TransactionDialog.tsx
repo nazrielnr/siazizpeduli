@@ -24,6 +24,7 @@ const schema = z
     bukti: z.string().optional(),
     mh: z.string().optional(),
     ket: z.string().optional(),
+    dok: z.string().optional(),
   })
 type Values = z.infer<typeof schema>
 
@@ -41,14 +42,15 @@ export function TransactionDialog({ kind, open, onOpenChange, editId }: Props) {
   const editing = editId ? d.j.find((e) => e.id === editId) : undefined
   const [formError, setFormError] = useState('')
 
-  const blank: Values = { tgl: todayISO(), jenis: jenisOpts[0].value, via: '1102', jml: NaN, mz: '', bukti: '', mh: '', ket: '' }
+  const blank: Values = { tgl: todayISO(), jenis: jenisOpts[0].value, via: '1102', jml: NaN, mz: '', bukti: '', mh: '', ket: '', dok: '' }
   const { register, control, handleSubmit, reset, formState } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: blank })
 
   useEffect(() => {
     if (!open) return
     setFormError('')
     const x = editing ? toInput(editing, kind) : null
-    reset(x ? { tgl: x.tgl, jenis: x.jenis, via: x.via, jml: x.jml, mz: x.mz ?? '', bukti: x.bukti ?? '', mh: x.mh ?? '', ket: x.ket ?? '' } : blank)
+    const dok = editId ? d.ar.find((a) => a[0] === editId)?.[1] ?? '' : ''
+    reset(x ? { tgl: x.tgl, jenis: x.jenis, via: x.via, jml: x.jml, mz: x.mz ?? '', bukti: x.bukti ?? '', mh: x.mh ?? '', ket: x.ket ?? '', dok } : blank)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editId])
 
@@ -111,6 +113,11 @@ export function TransactionDialog({ kind, open, onOpenChange, editId }: Props) {
                 <Input id="bukti" {...register('bukti')} />
               </Field>
             )}
+            <div className="sm:col-span-2">
+              <Field label="Dokumen pendukung" htmlFor="dok" hint="Nama atau nomor dokumen, misalnya kuitansi atau bukti transfer. Tersimpan bersama transaksi.">
+                <Input id="dok" placeholder="Opsional" {...register('dok')} />
+              </Field>
+            </div>
             <div className="sm:col-span-2">
               <Field label="Keterangan" htmlFor="ket" hint="Kosongkan untuk keterangan otomatis.">
                 <Input id="ket" {...register('ket')} />

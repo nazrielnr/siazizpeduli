@@ -1,5 +1,5 @@
 import {
-  Archive, ArrowLeftRight, BookOpen, BookText, FileText, HandCoins, HeartHandshake, ClipboardList,
+  ArrowLeftRight, BookOpen, BookText, FileText, HandCoins, HeartHandshake, ClipboardList,
   Briefcase, LayoutDashboard, TrendingUp, Gem, ListTree, Scale, Settings, ShieldCheck, Store, Table2, Users, Wallet, Send,
   type LucideIcon,
 } from 'lucide-react'
@@ -26,7 +26,6 @@ export const NAV: NavGroup[] = [
       { path: 'muzaki', title: 'Data Muzaki', icon: Users },
       { path: 'mustahik', title: 'Data Mustahik', icon: HeartHandshake },
       { path: 'umkm', title: 'UMKM Binaan', icon: Store },
-      { path: 'arsip', title: 'Arsip Dokumen', icon: Archive },
     ],
   },
   {
