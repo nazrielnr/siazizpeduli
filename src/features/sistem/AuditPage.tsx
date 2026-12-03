@@ -15,7 +15,7 @@ export function AuditPage() {
   const d = useData()
   return (
     <>
-      <PageHeader title="Audit Trail" description="Catatan aktivitas pengguna, 300 aktivitas terakhir." />
+      <PageHeader title="Log Aktivitas Jurnal" description="Catatan aktivitas pengguna, 300 aktivitas terakhir." />
       <Card><DataTable columns={columns} data={d.log} pageSize={15} emptyText="Belum ada aktivitas." /></Card>
     </>
   )

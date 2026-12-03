@@ -1,6 +1,6 @@
 import {
-  Activity, Archive, ArrowLeftRight, BookOpen, BookText, ChartPie, FileText, HandCoins, HeartHandshake, History,
-  Landmark, LayoutDashboard, ListTree, Scale, Settings, ShieldCheck, Store, Table2, Users, Wallet, Send,
+  Archive, ArrowLeftRight, BookOpen, BookText, FileText, HandCoins, HeartHandshake, ClipboardList,
+  Briefcase, LayoutDashboard, TrendingUp, Gem, ListTree, Scale, Settings, ShieldCheck, Store, Table2, Users, Wallet, Send,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -41,18 +41,18 @@ export const NAV: NavGroup[] = [
   {
     label: 'Laporan Keuangan',
     items: [
-      { path: 'posisi', title: 'Posisi Keuangan', icon: Landmark },
-      { path: 'aktivitas', title: 'Penghimpunan dan Penyaluran', icon: Activity },
+      { path: 'posisi', title: 'Posisi Keuangan', icon: Briefcase },
+      { path: 'aktivitas', title: 'Penghimpunan dan Penyaluran', icon: TrendingUp },
       { path: 'perubahan-dana', title: 'Perubahan Dana', icon: ArrowLeftRight },
       { path: 'arus-kas', title: 'Arus Kas', icon: Wallet },
-      { path: 'rincian-aset', title: 'Rincian Aset', icon: ChartPie },
+      { path: 'rincian-aset', title: 'Rincian Aset', icon: Gem },
       { path: 'calk', title: 'CALK', icon: FileText },
     ],
   },
   {
     label: 'Sistem',
     items: [
-      { path: 'audit', title: 'Audit Trail', icon: History },
+      { path: 'audit', title: 'Log Aktivitas Jurnal', icon: ClipboardList },
       { path: 'pengguna', title: 'Pengguna Sistem', icon: ShieldCheck, adminOnly: true },
       { path: 'pengaturan', title: 'Pengaturan', icon: Settings, adminOnly: true },
     ],

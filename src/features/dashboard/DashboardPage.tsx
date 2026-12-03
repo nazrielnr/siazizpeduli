@@ -1,6 +1,7 @@
-import { HandCoins, HeartHandshake, Landmark, Send, Store, Wallet } from 'lucide-react'
+import { HandCoins, HeartHandshake, PiggyBank, Send, Store, Wallet } from 'lucide-react'
 import { DailyChart } from './DailyChart'
-import { FundDonut } from './FundDonut'
+import { FundBars } from './FundBars'
+import { Shortcuts } from './Shortcuts'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatCard } from '@/components/shared/StatCard'
 import { DataTable } from '@/components/shared/DataTable'
@@ -25,16 +26,17 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title="Dashboard" description={`Ringkasan dana ${d.cfg.nama}, periode ${d.cfg.per}.`} />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <Shortcuts />
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={HandCoins} label="Total penerimaan" value={rupiah(sumType(d, 'R'))} />
         <StatCard icon={Send} label="Total penyaluran" value={rupiah(totalPenyaluran(d))} />
         <StatCard icon={Wallet} label="Saldo dana zakat" value={rupiah(dZakat(d))} />
         <StatCard icon={HeartHandshake} label="Saldo dana infak/sedekah" value={rupiah(dInfak(d))} />
-        <StatCard icon={Landmark} label="Saldo dana amil" value={rupiah(dAmil(d))} />
+        <StatCard icon={PiggyBank} label="Saldo dana amil" value={rupiah(dAmil(d))} />
         <StatCard icon={Store} label="UMKM binaan mandiri" value={`${mandiri} dari ${d.um.length}`} />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Penerimaan dan penyaluran per hari</CardTitle>
@@ -49,7 +51,7 @@ export function DashboardPage() {
             <CardTitle>Komposisi saldo dana</CardTitle>
           </CardHeader>
           <CardContent>
-            <FundDonut />
+            <FundBars />
           </CardContent>
         </Card>
       </div>
