@@ -96,7 +96,9 @@ const ROLE = {
     await type(page.locator('#email'), r.email, 45)
     await type(page.locator('#password'), PASS, 70)
     await click(page.getByRole('button', { name: 'Masuk', exact: true }))
-    await ready(); await sleep(1500)
+    await ready(); await sleep(900)
+    if (!/dashboard$/.test(page.url())) { await click(link('Dashboard')); await sleep(500) }
+    await sleep(600)
     await T('role', r.label, r.color); await T('confetti', 26)
   }
   const logout = async () => { await T('unstep'); await click(page.getByRole('button', { name: 'Keluar', exact: true })); await page.waitForSelector('#email'); await T('unrole'); await T('cursorHide'); await sleep(700) }
