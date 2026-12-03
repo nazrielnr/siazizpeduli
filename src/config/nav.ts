@@ -12,13 +12,14 @@ export interface NavItem {
 }
 export interface NavGroup {
   label?: string
+  icon?: LucideIcon
   items: NavItem[]
 }
 
 export const NAV: NavGroup[] = [
   { items: [{ path: 'dashboard', title: 'Dashboard', icon: LayoutDashboard }] },
   {
-    label: 'Operasional',
+    label: 'Operasional', icon: HandCoins,
     items: [
       { path: 'penerimaan', title: 'Penerimaan', icon: HandCoins },
       { path: 'pengeluaran', title: 'Penyaluran dan Beban', icon: Send },
@@ -29,7 +30,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Pembukuan',
+    label: 'Pembukuan', icon: BookText,
     items: [
       { path: 'jurnal', title: 'Jurnal Umum', icon: BookText },
       { path: 'buku-besar', title: 'Buku Besar', icon: BookOpen },
@@ -39,7 +40,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Laporan Keuangan',
+    label: 'Laporan', icon: FileText,
     items: [
       { path: 'posisi', title: 'Posisi Keuangan', icon: Briefcase },
       { path: 'aktivitas', title: 'Penghimpunan dan Penyaluran', icon: TrendingUp },
@@ -50,7 +51,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Sistem',
+    label: 'Sistem', icon: Settings,
     items: [
       { path: 'audit', title: 'Log Aktivitas Jurnal', icon: ClipboardList },
       { path: 'pengguna', title: 'Pengguna Sistem', icon: ShieldCheck, adminOnly: true },
