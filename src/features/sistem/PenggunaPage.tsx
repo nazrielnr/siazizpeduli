@@ -19,7 +19,7 @@ export function PenggunaPage() {
 
   return (
     <>
-      <PageHeader title="Pengguna Sistem" description="Akun dibuat oleh Administrator di Supabase (Authentication, Users), dan peran tiap akun ditetapkan di tabel siaz_roles." />
+      <PageHeader title="Kelola Akun" description="Akun dibuat oleh Administrator di Supabase (Authentication, Users), dan peran tiap akun ditetapkan di tabel siaz_roles." />
       {rows === null ? (
         <p className="text-sm text-muted-foreground">Memuat daftar pengguna…</p>
       ) : rows.length === 0 ? (

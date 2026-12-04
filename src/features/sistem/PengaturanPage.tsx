@@ -60,7 +60,7 @@ export function PengaturanPage() {
 
   return (
     <>
-      <PageHeader title="Pengaturan" description="Identitas lembaga, periode laporan, dan persentase bagian amil." />
+      <PageHeader title="Pengaturan Lembaga" description="Identitas lembaga, periode laporan, dan persentase bagian amil." />
       <div className="flex max-w-3xl flex-col gap-4">
         <Card>
           <CardHeader><CardTitle>Lembaga</CardTitle></CardHeader>

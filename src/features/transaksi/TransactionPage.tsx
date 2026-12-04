@@ -78,7 +78,7 @@ export function TransactionPage({ kind }: { kind: TrxKind }) {
   return (
     <>
       <PageHeader
-        title={masuk ? 'Penerimaan' : 'Penyaluran dan Beban'}
+        title={masuk ? 'Penerimaan' : 'Penyaluran dan Beban Amil'}
         description={masuk ? 'Zakat dan infak/sedekah yang diterima, lengkap dengan pemisahan bagian amil.' : 'Penyaluran kepada mustahik, beban operasional, dan pembelian peralatan.'}
         actions={canWrite && (
           <Button onClick={() => { setEditId(null); setOpen(true) }}>
