@@ -8,7 +8,7 @@ import { useData } from '@/store/hooks'
 export function ReportSheet({ title, children }: { title: string; children: ReactNode }) {
   const { cfg } = useData()
   return (
-    <Card className="overflow-hidden">
+    <Card className="print-sheet overflow-hidden">
       <div className="flex items-start justify-between gap-4 border-b px-5 py-4">
         <div>
           <p className="text-xs text-muted-foreground">{cfg.nama}</p>

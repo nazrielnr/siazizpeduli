@@ -81,11 +81,44 @@
   font-variant-numeric: tabular-nums;
 }
 
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
   body {
-    padding: 0;
+    background: #fff;
+    font-size: 11px;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .print-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  /* tabel panjang: kepala tabel diulang tiap halaman, baris tidak terpotong */
+  [data-slot='table-container'] {
+    overflow: visible !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tfoot {
+    display: table-footer-group;
+  }
+  tr,
+  .avoid-break {
+    break-inside: avoid;
+  }
+  table {
+    min-width: 0 !important;
   }
 }
