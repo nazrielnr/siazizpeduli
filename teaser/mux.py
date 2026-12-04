@@ -14,6 +14,6 @@ for i, s in enumerate(tl):
 fc.append(''.join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest[voice]")
 fc.append("[1:a]volume=0.13[bg]")
 fc.append("[voice][bg]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
-out = here / 'siazizpeduli-teaser.mp4'
+out = here / 'siazizpeduli-teaser-v2.mp4'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', str(vdur), '-movflags', '+faststart', str(out)], check=True)
 print(out, round(vdur, 1), 's')

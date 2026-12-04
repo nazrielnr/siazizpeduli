@@ -9,7 +9,7 @@
   #tz .mini{right:10px;bottom:6px;width:150px;height:180px;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
   #tz .mini.off{transform:translateY(220px);opacity:0}
   /* subtitle */
-  #tz .sub{left:272px;right:176px;bottom:22px;display:flex;justify-content:center;transition:opacity .25s,transform .25s}
+  #tz .sub{left:40px;right:176px;bottom:22px;display:flex;justify-content:center;transition:opacity .25s,transform .25s}
   #tz .sub.top{bottom:auto;top:64px}
   #tz .sub.off{opacity:0;transform:translateY(14px)}
   #tz .sub .b{position:relative;background:rgba(48,16,32,.9);color:#fff;border:2px solid #ffb3cb;border-radius:22px;padding:12px 22px;font-size:22px;line-height:1.3;font-weight:650;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:100%;text-wrap:balance}
@@ -50,10 +50,10 @@
   #tz .lbl{background:#ffcf33;color:#4a2300;font-weight:800;font-size:17px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);white-space:nowrap;opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.3,1.8,.5,1);z-index:3}
   #tz .lbl.on{opacity:1;transform:scale(1)}
   /* lencana */
-  #tz .step{left:480px;top:8px;background:linear-gradient(135deg,#ff7aa6,#d6336c);color:#fff;font-weight:800;font-size:17px;padding:8px 18px;border-radius:999px;box-shadow:0 5px 16px rgba(214,51,108,.45);transform:translateY(-70px);transition:transform .45s cubic-bezier(.3,1.7,.5,1);white-space:nowrap;max-width:560px;overflow:hidden;text-overflow:ellipsis}
+  #tz .step{left:250px;top:8px;background:linear-gradient(135deg,#ff7aa6,#d6336c);color:#fff;font-weight:800;font-size:17px;padding:8px 18px;border-radius:999px;box-shadow:0 5px 16px rgba(214,51,108,.45);transform:translateY(-70px);transition:transform .45s cubic-bezier(.3,1.7,.5,1);white-space:nowrap;max-width:520px;overflow:hidden;text-overflow:ellipsis}
   #tz .step.on{transform:translateY(0)}
   #tz .step i{font-style:normal;background:#fff;color:#d6336c;border-radius:999px;padding:1px 10px;margin-right:9px}
-  #tz .role{right:108px;top:10px;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;transform:translateY(-70px);transition:transform .45s cubic-bezier(.3,1.7,.5,1);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  #tz .role{right:310px;top:10px;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;transform:translateY(-70px);transition:transform .45s cubic-bezier(.3,1.7,.5,1);box-shadow:0 4px 12px rgba(0,0,0,.25)}
   #tz .role.on{transform:translateY(0)}
   /* pop */
   #tz .pop{right:150px;bottom:150px;background:#fff;color:#c2255c;font-weight:800;font-size:22px;padding:10px 20px;border-radius:24px;border:3px solid #ff7aa6;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:scale(0) rotate(-8deg);transition:transform .45s cubic-bezier(.3,1.9,.5,1);transform-origin:90% 100%}
