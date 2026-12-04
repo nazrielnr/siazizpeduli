@@ -84,7 +84,7 @@ export function UmkmPage() {
   const tryDeleteUsaha = (i: number) => {
     const u = d.um[i]
     if (d.j.some((e) => e.mh === u.mh && e.l.some((x) => x[0] === '5103')))
-      return toast.error('Usaha ini terbentuk dari penyaluran modal usaha. Hapus dulu transaksi penyaluran modalnya di menu Penyaluran dan Beban, maka usahanya ikut terhapus.', { duration: 8000 })
+      return toast.error('Usaha ini terbentuk dari penyaluran modal usaha. Hapus dulu transaksi penyaluran modalnya di menu Penyaluran dan Beban Amil, maka usahanya ikut terhapus.', { duration: 8000 })
     setDelU(i)
   }
 
@@ -122,7 +122,7 @@ export function UmkmPage() {
       {d.um.length === 0 ? (
         <Card>
           <EmptyState icon={Store} title="Belum ada usaha binaan">
-            Catat penyaluran jenis "Penyaluran zakat modal usaha UMKM" di menu Penyaluran dan Beban, maka usahanya muncul di sini.
+            Catat penyaluran jenis "Penyaluran zakat modal usaha UMKM" di menu Penyaluran dan Beban Amil, maka usahanya muncul di sini.
           </EmptyState>
         </Card>
       ) : (

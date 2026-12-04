@@ -1,6 +1,7 @@
 import { HandCoins, HeartHandshake, Banknote, Send, Store, Wallet } from 'lucide-react'
 import { DailyChart } from './DailyChart'
 import { FundBars } from './FundBars'
+import { FundDonut } from './FundDonut'
 import { Shortcuts } from './Shortcuts'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatCard } from '@/components/shared/StatCard'
@@ -48,13 +49,23 @@ export function DashboardPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Komposisi saldo dana</CardTitle>
+            <CardTitle>Saldo per dana</CardTitle>
           </CardHeader>
           <CardContent>
             <FundBars />
           </CardContent>
         </Card>
       </div>
+
+      <Card className="mt-4">
+        <CardHeader>
+          <CardTitle>Komposisi saldo dana</CardTitle>
+          <CardDescription>Zakat, infak/sedekah, dan amil.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FundDonut />
+        </CardContent>
+      </Card>
 
       <Card className="mt-4">
         <CardHeader className="pb-3">

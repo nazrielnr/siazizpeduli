@@ -22,7 +22,7 @@ export const NAV: NavGroup[] = [
     label: 'Operasional', icon: HandCoins,
     items: [
       { path: 'penerimaan', title: 'Penerimaan', icon: HandCoins },
-      { path: 'pengeluaran', title: 'Penyaluran dan Beban', icon: Send },
+      { path: 'pengeluaran', title: 'Penyaluran dan Beban Amil', icon: Send },
       { path: 'muzaki', title: 'Data Muzaki', icon: Users },
       { path: 'mustahik', title: 'Data Mustahik', icon: HeartHandshake },
       { path: 'umkm', title: 'UMKM Binaan', icon: Store },
@@ -35,7 +35,7 @@ export const NAV: NavGroup[] = [
       { path: 'buku-besar', title: 'Buku Besar', icon: BookOpen },
       { path: 'neraca-saldo', title: 'Neraca Saldo', icon: Scale },
       { path: 'kertas-kerja', title: 'Kertas Kerja', icon: Table2 },
-      { path: 'bagan-akun', title: 'Bagan Akun', icon: ListTree },
+      { path: 'bagan-akun', title: 'Daftar Akun', icon: ListTree },
     ],
   },
   {
@@ -53,8 +53,8 @@ export const NAV: NavGroup[] = [
     label: 'Sistem', icon: Settings,
     items: [
       { path: 'audit', title: 'Log Aktivitas Jurnal', icon: ClipboardList },
-      { path: 'pengguna', title: 'Pengguna Sistem', icon: ShieldCheck, adminOnly: true },
-      { path: 'pengaturan', title: 'Pengaturan', icon: Settings, adminOnly: true },
+      { path: 'pengguna', title: 'Kelola Akun', icon: ShieldCheck, adminOnly: true },
+      { path: 'pengaturan', title: 'Pengaturan Lembaga', icon: Settings, adminOnly: true },
     ],
   },
 ]

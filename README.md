@@ -30,8 +30,8 @@ src/
 
 | Peran | Hak akses |
 | --- | --- |
-| Administrator | Semua menu, termasuk Pengaturan, Pengguna Sistem, reset dan impor data |
-| Petugas | Input dan ubah data operasional. Pembukuan dan laporan hanya dilihat. Tanpa Pengaturan dan Pengguna Sistem |
+| Administrator | Semua menu, termasuk Pengaturan Lembaga, Kelola Akun, reset dan impor data |
+| Petugas | Input dan ubah data operasional. Pembukuan dan laporan hanya dilihat. Tanpa Pengaturan Lembaga dan Kelola Akun |
 | Pimpinan | Hanya melihat. Semua tombol input, Edit, dan Hapus disembunyikan. Database juga harus menolak perubahan (RLS) |
 
 ## Menjalankan

@@ -16,7 +16,7 @@ const columns: ColumnDef<(typeof rows)[number]>[] = [
 export function BaganAkunPage() {
   return (
     <>
-      <PageHeader title="Bagan Akun" description="Daftar akun yang dipakai dalam jurnal." />
+      <PageHeader title="Daftar Akun" description="Daftar akun yang dipakai dalam jurnal." />
       <Card><DataTable columns={columns} data={rows} pageSize={0} /></Card>
     </>
   )
