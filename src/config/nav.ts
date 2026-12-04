@@ -1,6 +1,6 @@
 import {
-  ArrowLeftRight, BookOpen, BookText, FileText, HandCoins, HeartHandshake, ClipboardList,
-  Briefcase, LayoutDashboard, TrendingUp, Gem, ListTree, Scale, Settings, ShieldCheck, Store, Table2, Users, Wallet, Send,
+  ArrowLeftRight, BookOpen, BookText, Briefcase, ClipboardList, FileText, Gem, HandCoins, HeartHandshake,
+  ListTree, Scale, Send, Settings, ShieldCheck, Store, Table2, TrendingUp, Users, Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -11,15 +11,19 @@ export interface NavItem {
   adminOnly?: boolean
 }
 export interface NavGroup {
-  label?: string
-  icon?: LucideIcon
+  id: string
+  label: string
+  desc: string
+  icon: LucideIcon
   items: NavItem[]
 }
 
 export const NAV: NavGroup[] = [
-  { items: [{ path: 'dashboard', title: 'Dashboard', icon: LayoutDashboard }] },
   {
-    label: 'Operasional', icon: HandCoins,
+    id: 'operasional',
+    label: 'Operasional',
+    desc: 'Kelola data operasional dengan mudah dan cepat.',
+    icon: HandCoins,
     items: [
       { path: 'penerimaan', title: 'Penerimaan', icon: HandCoins },
       { path: 'pengeluaran', title: 'Penyaluran dan Beban Amil', icon: Send },
@@ -29,7 +33,10 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Pembukuan', icon: BookText,
+    id: 'pembukuan',
+    label: 'Pembukuan',
+    desc: 'Atur pencatatan keuangan dengan rapi.',
+    icon: BookText,
     items: [
       { path: 'jurnal', title: 'Jurnal Umum', icon: BookText },
       { path: 'buku-besar', title: 'Buku Besar', icon: BookOpen },
@@ -39,7 +46,10 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Laporan', icon: FileText,
+    id: 'laporan',
+    label: 'Laporan',
+    desc: 'Lihat laporan keuangan secara lengkap dan akurat.',
+    icon: FileText,
     items: [
       { path: 'posisi', title: 'Posisi Keuangan', icon: Briefcase },
       { path: 'aktivitas', title: 'Penghimpunan dan Penyaluran', icon: TrendingUp },
@@ -50,7 +60,10 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Sistem', icon: Settings,
+    id: 'sistem',
+    label: 'Sistem',
+    desc: 'Kelola sistem aplikasi dengan aman.',
+    icon: Settings,
     items: [
       { path: 'audit', title: 'Log Aktivitas Jurnal', icon: ClipboardList },
       { path: 'pengguna', title: 'Kelola Akun', icon: ShieldCheck, adminOnly: true },
@@ -62,10 +75,12 @@ export const NAV: NavGroup[] = [
 export const navFor = (admin: boolean): NavGroup[] =>
   NAV.map((g) => ({ ...g, items: g.items.filter((i) => admin || !i.adminOnly) })).filter((g) => g.items.length)
 
+export const findGroup = (id: string) => NAV.find((g) => g.id === id)
+
 export const findNav = (path: string) => {
-  for (const g of NAV) {
-    const item = g.items.find((i) => i.path === path)
-    if (item) return { group: g.label, item }
+  for (const group of NAV) {
+    const item = group.items.find((i) => i.path === path)
+    if (item) return { group, item }
   }
   return null
 }

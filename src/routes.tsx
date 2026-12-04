@@ -6,6 +6,7 @@ const page = <K extends string>(load: () => Promise<{ [P in K]: ComponentType }>
   lazy(() => load().then((m) => ({ default: m[name] })))
 
 const DashboardPage = page(() => import('@/features/dashboard/DashboardPage'), 'DashboardPage')
+const CategoryPage = page(() => import('@/features/menu/CategoryPage'), 'CategoryPage')
 const MuzakiPage = page(() => import('@/features/master/MuzakiPage'), 'MuzakiPage')
 const MustahikPage = page(() => import('@/features/master/MustahikPage'), 'MustahikPage')
 const UmkmPage = page(() => import('@/features/master/UmkmPage'), 'UmkmPage')
@@ -26,6 +27,7 @@ const PengaturanPage = page(() => import('@/features/sistem/PengaturanPage'), 'P
 
 export const routes: { path: string; element: ReactElement }[] = [
   { path: 'dashboard', element: <DashboardPage /> },
+  { path: 'menu/:group', element: <CategoryPage /> },
   { path: 'penerimaan', element: <TransactionPage kind="in" /> },
   { path: 'pengeluaran', element: <TransactionPage kind="out" /> },
   { path: 'muzaki', element: <MuzakiPage /> },
