@@ -15,7 +15,7 @@ export function DashboardPage() {
   const d = useData()
   const mandiri = d.um.filter((u) => usahaStatus(u) === 'Mandiri').length
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6">
       <WelcomeBanner />
       <MenuGrid />
 

@@ -16,7 +16,7 @@ export function FundDonut() {
   if (!total) return <p className="text-sm text-muted-foreground">Belum ada saldo dana.</p>
   return (
     <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-      <div className="relative size-48 shrink-0" role="img" aria-label="Grafik donat komposisi saldo dana">
+      <div className="relative size-48 max-w-full shrink-0" role="img" aria-label="Grafik donat komposisi saldo dana">
         <ResponsiveContainer>
           <PieChart>
             <Pie data={all.filter((x) => x.value > 0)} dataKey="value" nameKey="name" innerRadius={62} outerRadius={90} startAngle={90} endAngle={-270} stroke="var(--card)" strokeWidth={2} isAnimationActive={false}>
