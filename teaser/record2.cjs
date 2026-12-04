@@ -87,7 +87,7 @@ const ROLE = {
   const unspot = () => T('unspot')
   const main = page.locator('main')
   const card = (n) => main.getByRole('link', { name: new RegExp('^' + n) }).first()
-  const brand = page.getByRole('link', { name: 'Ke dashboard' })
+  const brand = page.getByRole('link', { name: 'Ke dashboard', exact: true })
   const onDash = () => /dashboard$/.test(page.url())
   const toDash = async () => { if (!onDash()) { await click(brand); await page.waitForSelector('text=Selamat datang'); await sleep(500) } }
   const goMenu = async (g, item) => {
